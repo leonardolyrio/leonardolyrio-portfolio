@@ -64,8 +64,7 @@ function Contact() {
               Vamos nos conectar
             </h2>
             <p className="max-w-105 text-[clamp(1rem,1.5vw,1.125rem)] leading-relaxed text-zinc-700">
-              Estou sempre aberto a discutir novos projetos, ideias criativas ou
-              oportunidades de fazer parte da sua visão. Entre em contato!
+              Estou aberto a discutir novos projetos, ideias ou oportunidades. Entre em contato!
             </p>
           </div>
 
@@ -125,8 +124,8 @@ function Contact() {
               to="/projects"
               className={`group absolute top-0 left-0 flex items-center gap-2 px-5 py-3 bg-white/90 backdrop-blur-sm border border-zinc-200 rounded-xl shadow-sm text-zinc-800 hover:bg-white transition-all duration-500 shrink-0 whitespace-nowrap ${
                 isHovered
-                  ? "translate-x-0 translate-y-[60px] opacity-100"
-                  : "translate-x-[145px] translate-y-0 opacity-100"
+                  ? "translate-x-0 translate-y-15 opacity-100"
+                  : "translate-x-36.25 translate-y-0 opacity-100"
               }`}
             >
               Veja os projetos

@@ -29,16 +29,24 @@ const PROJECTS: Project[] = [
   },
 ];
 
-function ProjectsGrid({ showViewAllButton = false, limit }: { showViewAllButton?: boolean, limit?: number }) {
+function ProjectsGrid({
+  showViewAllButton = false,
+  limit,
+  headingAs: Heading = "h2",
+}: {
+  showViewAllButton?: boolean;
+  limit?: number;
+  headingAs?: "h1" | "h2";
+}) {
   const displayedProjects = limit ? PROJECTS.slice(0, limit) : PROJECTS;
 
   return (
-    <section className="flex flex-col items-center gap-12 md://gap-16 px-6 py-16 md:py-24 w-full">
+    <section className="flex flex-col items-center gap-12 md:gap-16 px-6 py-16 md:py-24 w-full">
       {/* Cabeçalho da Seção */}
       <div className="flex flex-col items-center gap-4 text-center">
-        <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-tight text-zinc-900">
+        <Heading className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-tight text-zinc-900">
           Meus Projetos
-        </h2>
+        </Heading>
         <p className="max-w-150 text-[clamp(1rem,1.5vw,1.125rem)] leading-relaxed text-zinc-600">
           Uma seleção de projetos, desde experimentos simples até sistemas mais estruturados.
         </p>
@@ -48,12 +56,13 @@ function ProjectsGrid({ showViewAllButton = false, limit }: { showViewAllButton?
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 w-full max-w-5xl">
         {displayedProjects.map((project) => (
           <div key={project.id} className="group relative w-full flex flex-col p-4 md:p-5 bg-white border border-zinc-200/70 rounded-4xl hover:scale-[1.02] transition-all duration-300 shadow-sm hover:shadow-md">
-            {/* Links de Ação (Aparecem no Hover) */}
-            <div className="absolute bottom-5 right-6 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-20">
+            {/* Links de Ação (Visíveis em touch e no hover/focus no desktop) */}
+            <div className="absolute bottom-5 right-6 flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-all duration-300 md:translate-y-2 md:group-hover:translate-y-0 md:group-focus-within:translate-y-0 z-20">
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Ver repositório do projeto ${project.name} no GitHub`}
                 className="p-1 text-zinc-500 hover:text-zinc-900 transition-colors"
                 title="Ver repositório no GitHub"
               >
@@ -63,10 +72,11 @@ function ProjectsGrid({ showViewAllButton = false, limit }: { showViewAllButton?
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Visitar site do projeto ${project.name}`}
                 className="p-1 text-zinc-500 hover:text-zinc-900 transition-colors"
                 title="Visitar site"
               >
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
 
@@ -83,13 +93,17 @@ function ProjectsGrid({ showViewAllButton = false, limit }: { showViewAllButton?
               <img
                 src={project.photo}
                 alt={`Banner do projeto ${project.name}`}
+                width={1415}
+                height={743}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
 
             {/* Textos do Card */}
             <div className="flex flex-col">
-              <h3 className="text-xl md:text-[22px] mb-2 text-zinc-900 leading-snug tracking-//tight">
+              <h3 className="text-xl md:text-[22px] mb-2 text-zinc-900 leading-snug tracking-tight">
                 {project.title}
               </h3>
 
@@ -107,11 +121,12 @@ function ProjectsGrid({ showViewAllButton = false, limit }: { showViewAllButton?
 
       {/* Botão de Ver Todos */}
       {showViewAllButton && (
-        <Link to="/projects">
-          <button className="group flex items-center gap-2 px-5 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-800 shadow-sm hover:bg-zinc-50 transition-colors cursor-pointer mt-4">
-            Ver todos os projetos
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-          </button>
+        <Link
+          to="/projects"
+          className="group flex items-center gap-2 px-5 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-800 shadow-sm hover:bg-zinc-50 transition-colors cursor-pointer mt-4"
+        >
+          Ver todos os projetos
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true" />
         </Link>
       )}
     </section>

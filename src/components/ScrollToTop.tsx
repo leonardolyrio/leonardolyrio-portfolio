@@ -13,9 +13,7 @@ function ScrollToTop() {
     // Como o Lenis no App.tsx é instanciado localmente no useEffect,
     // o window.scrollTo(0,0) costuma ser suficiente, mas
     // forçamos o scroll imediato para evitar saltos.
-    if ((window as any).lenis) {
-      (window as any).lenis.scrollTo(0, { immediate: true });
-    }
+    window.lenisInstance?.scrollTo(0, { immediate: true });
   }, [pathname]);
 
   return null;

@@ -2,21 +2,23 @@ import ProjectsGrid from "../sections/ProjectsGrid";
 import Contact from "../components/Contact";
 import PageHero from "../sections/PageHero";
 import { Reveal } from "../components/Reveal";
+import { PageSEO } from "../components/PageSEO";
 
 function Projects() {
   return (
     <main className="min-h-screen bg-white sm:m-2 sm:rounded-t-4xl overflow-hidden">
-      <title>Projetos | Leonardo Lyrio</title>
-      <meta name="description" content="Confira os projetos desenvolvidos por Leonardo Lyrio, com foco em performance, design e usabilidade." />
-      <meta property="og:title" content="Meus Projetos | Leonardo Lyrio" />
-      <meta property="og:description" content="Veja a lista completa de projetos e as tecnologias utilizadas." />
-      <meta property="og:type" content="website" />
+      <PageSEO
+        title="Projetos | Leonardo Lyrio – Frontend Developer"
+        ogTitle="Meus Projetos | Leonardo Lyrio"
+        description="Confira os projetos desenvolvidos por Leonardo Lyrio com foco em performance, design limpo, responsividade e excelente experiência de uso."
+        path="/projects"
+      />
 
       <Reveal>
         <PageHero />
       </Reveal>
       <Reveal delay={0.2}>
-        <ProjectsGrid />
+        <ProjectsGrid headingAs="h1" />
       </Reveal>
       <Reveal delay={0.4}>
         <Contact />

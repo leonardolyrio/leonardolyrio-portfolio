@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useMemo,
   useRef,
   type CSSProperties,
   type HTMLAttributes,
@@ -585,34 +586,62 @@ const GradientASCII = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
-  const palette = (
-    Array.isArray(colors) && colors.length ? colors : DEFAULT_COLORS
-  ).slice(0, MAX_COLORS);
-  const settings: Settings = {
-    colors: palette.length > 1 ? palette : [palette[0], palette[0]],
-    shape: SHAPES[shape] ?? 0,
-    characters: characters || DEFAULT_CHARACTERS,
-    cellSize: clamp(cellSize, 6, 64),
-    density: clamp(density, 0, 1),
-    glyphOpacity: clamp(glyphOpacity, 0, 1),
-    glow: clamp(glow, 0, 2),
-    depthOfField: clamp(depthOfField, 0, 1),
-    flicker: clamp(flicker, 0, 1),
-    softness: clamp(softness, 0, 1),
-    scale: clamp(scale, 0.4, 2.5),
-    flow: clamp(flow, 0, 2),
-    speed: Math.max(0, speed),
-    gradientOpacity: clamp(gradientOpacity, 0, 1),
-    grain: clamp(grain, 0, 0.4),
-    variation: Math.max(0, variation),
+  const paletteKeyProp = Array.isArray(colors) ? colors.join(",") : "";
+  const settings: Settings = useMemo(() => {
+    const palette = (
+      Array.isArray(colors) && colors.length ? colors : DEFAULT_COLORS
+    ).slice(0, MAX_COLORS);
+    return {
+      colors: palette.length > 1 ? palette : [palette[0], palette[0]],
+      shape: SHAPES[shape] ?? 0,
+      characters: characters || DEFAULT_CHARACTERS,
+      cellSize: clamp(cellSize, 6, 64),
+      density: clamp(density, 0, 1),
+      glyphOpacity: clamp(glyphOpacity, 0, 1),
+      glow: clamp(glow, 0, 2),
+      depthOfField: clamp(depthOfField, 0, 1),
+      flicker: clamp(flicker, 0, 1),
+      softness: clamp(softness, 0, 1),
+      scale: clamp(scale, 0.4, 2.5),
+      flow: clamp(flow, 0, 2),
+      speed: Math.max(0, speed),
+      gradientOpacity: clamp(gradientOpacity, 0, 1),
+      grain: clamp(grain, 0, 0.4),
+      variation: Math.max(0, variation),
+      mouseInteraction,
+      scrambleRadius: clamp(scrambleRadius, 0.02, 0.4),
+      clickEffect: CLICK_EFFECTS[clickEffect] ?? 1,
+      intro,
+      lightMode,
+      fontFamily: fontFamily || DEFAULT_FONT,
+      dpr,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    paletteKeyProp,
+    shape,
+    characters,
+    cellSize,
+    density,
+    glyphOpacity,
+    glow,
+    depthOfField,
+    flicker,
+    softness,
+    scale,
+    flow,
+    speed,
+    gradientOpacity,
+    grain,
+    variation,
     mouseInteraction,
-    scrambleRadius: clamp(scrambleRadius, 0.02, 0.4),
-    clickEffect: CLICK_EFFECTS[clickEffect] ?? 1,
+    scrambleRadius,
+    clickEffect,
     intro,
     lightMode,
-    fontFamily: fontFamily || DEFAULT_FONT,
+    fontFamily,
     dpr,
-  };
+  ]);
   const settingsRef = useRef(settings);
 
   useEffect(() => {
@@ -627,15 +656,70 @@ const GradientASCII = ({
     });
     if (!container || !canvas || !gl) return undefined;
 
-    const field = link(gl, FIELD);
-    const halo = link(gl, HALO);
-    const blur = link(gl, BLUR);
-    const composite = link(gl, COMPOSITE);
-    if (!field || !halo || !blur || !composite) return undefined;
-    const vao = gl.createVertexArray();
-    const fieldTarget = createTarget(gl, 2);
-    const haloA = createTarget(gl, 1);
-    const haloB = createTarget(gl, 1);
+    type Resources = {
+      field: Program;
+      halo: Program;
+      blur: Program;
+      composite: Program;
+      vao: WebGLVertexArrayObject | null;
+      fieldTarget: Target;
+      haloA: Target;
+      haloB: Target;
+    };
+
+    let resources: Resources | null = null;
+    let atlas: Atlas | null = null;
+    let atlasKey = "";
+    let paletteKey = "";
+    let contextLost = gl.isContextLost();
+
+    const cleanupResources = () => {
+      if (atlas) {
+        gl.deleteTexture(atlas.texture);
+        atlas = null;
+      }
+      atlasKey = "";
+      paletteKey = "";
+      if (!resources) return;
+      const { field, halo, blur, composite, vao, fieldTarget, haloA, haloB } =
+        resources;
+      [fieldTarget, haloA, haloB].forEach((target) => {
+        target.textures.forEach((texture) => gl.deleteTexture(texture));
+        gl.deleteFramebuffer(target.framebuffer);
+      });
+      gl.deleteVertexArray(vao);
+      [field, halo, blur, composite].forEach((item) =>
+        gl.deleteProgram(item.program),
+      );
+      resources = null;
+    };
+
+    const initResources = (): boolean => {
+      cleanupResources();
+      const field = link(gl, FIELD);
+      const halo = link(gl, HALO);
+      const blur = link(gl, BLUR);
+      const composite = link(gl, COMPOSITE);
+      if (!field || !halo || !blur || !composite) {
+        [field, halo, blur, composite].forEach((item) => {
+          if (item) gl.deleteProgram(item.program);
+        });
+        return false;
+      }
+      resources = {
+        field,
+        halo,
+        blur,
+        composite,
+        vao: gl.createVertexArray(),
+        fieldTarget: createTarget(gl, 2),
+        haloA: createTarget(gl, 1),
+        haloB: createTarget(gl, 1),
+      };
+      return true;
+    };
+
+    if (!contextLost && !initResources()) return undefined;
 
     const probe = document
       .createElement("canvas")
@@ -667,9 +751,6 @@ const GradientASCII = ({
     const trailData = new Float32Array(MAX_TRAIL * 4);
     const trail: Point[] = [];
     const pointer = { x: 0, y: 0, inside: false };
-    let atlas: Atlas | null = null;
-    let atlasKey = "";
-    let paletteKey = "";
     let time = 0;
     let glyphTime = 0;
     let introClock = settingsRef.current.intro && !reduce ? 0 : 1;
@@ -681,6 +762,7 @@ const GradientASCII = ({
     let disposed = false;
 
     const syncAtlas = () => {
+      if (contextLost || !resources) return;
       const s = settingsRef.current;
       const key = `${s.fontFamily}|${s.characters}`;
       if (key === atlasKey && atlas) return;
@@ -689,7 +771,7 @@ const GradientASCII = ({
       atlas = buildAtlas(gl, s.characters, s.fontFamily);
       document.fonts?.load?.(`300 64px ${s.fontFamily}`, s.characters).then(
         () => {
-          if (disposed || atlasKey !== key) return;
+          if (disposed || contextLost || !resources || atlasKey !== key) return;
           if (atlas) gl.deleteTexture(atlas.texture);
           atlas = buildAtlas(gl, s.characters, s.fontFamily);
           draw();
@@ -707,7 +789,8 @@ const GradientASCII = ({
     };
 
     const bindGlyphs = (program: Program, width: number, height: number) => {
-      if (!atlas) return;
+      if (!atlas || !resources) return;
+      const { fieldTarget } = resources;
       const s = settingsRef.current;
       const u = program.uniforms;
       const cellH = s.cellSize * view.ratio;
@@ -740,6 +823,9 @@ const GradientASCII = ({
     };
 
     const draw = () => {
+      if (contextLost || !resources) return;
+      const { field, halo, blur, composite, vao, fieldTarget, haloA, haloB } =
+        resources;
       const s = settingsRef.current;
       const aspect = view.width / view.height;
       syncAtlas();
@@ -808,6 +894,8 @@ const GradientASCII = ({
     };
 
     const resize = () => {
+      if (contextLost || !resources) return;
+      const { fieldTarget, haloA, haloB } = resources;
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
@@ -862,7 +950,8 @@ const GradientASCII = ({
 
     const frame = (now: number) => {
       raf = 0;
-      if (disposed || !visible || document.hidden) return;
+      if (disposed || contextLost || !resources || !visible || document.hidden)
+        return;
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
@@ -886,7 +975,7 @@ const GradientASCII = ({
     };
 
     function wake() {
-      if (!raf && !disposed && visible && !document.hidden)
+      if (!raf && !disposed && !contextLost && resources && visible && !document.hidden)
         raf = requestAnimationFrame(frame);
     }
 
@@ -901,9 +990,11 @@ const GradientASCII = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      locate(event);
       const s = settingsRef.current;
-      if (!pointer.inside || !s.mouseInteraction || reduce) return;
+      if (!visible || document.hidden || contextLost || !s.mouseInteraction || reduce)
+        return;
+      locate(event);
+      if (!pointer.inside) return;
       const head = trail[0];
       const gap = head
         ? Math.hypot(pointer.x - head.x, pointer.y - head.y)
@@ -926,9 +1017,11 @@ const GradientASCII = ({
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      locate(event);
       const s = settingsRef.current;
-      if (!pointer.inside || !s.clickEffect || reduce) return;
+      if (!visible || document.hidden || contextLost || !s.clickEffect || reduce)
+        return;
+      locate(event);
+      if (!pointer.inside) return;
       clicks.unshift({ x: pointer.x, y: pointer.y, age: 0 });
       if (clicks.length > MAX_CLICKS) clicks.pop();
       wake();
@@ -937,6 +1030,24 @@ const GradientASCII = ({
     const onVisibility = () => {
       last = 0;
       wake();
+    };
+
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      contextLost = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      cleanupResources();
+    };
+
+    const onContextRestored = () => {
+      if (disposed) return;
+      contextLost = false;
+      last = 0;
+      if (initResources()) {
+        resize();
+        wake();
+      }
     };
 
     const resizeObserver = new ResizeObserver(resize);
@@ -949,6 +1060,8 @@ const GradientASCII = ({
       }
     });
     intersection.observe(container);
+    canvas.addEventListener("webglcontextlost", onContextLost);
+    canvas.addEventListener("webglcontextrestored", onContextRestored);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
@@ -961,18 +1074,12 @@ const GradientASCII = ({
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
+      canvas.removeEventListener("webglcontextlost", onContextLost);
+      canvas.removeEventListener("webglcontextrestored", onContextRestored);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("visibilitychange", onVisibility);
-      [fieldTarget, haloA, haloB].forEach((target) => {
-        target.textures.forEach((texture) => gl.deleteTexture(texture));
-        gl.deleteFramebuffer(target.framebuffer);
-      });
-      if (atlas) gl.deleteTexture(atlas.texture);
-      gl.deleteVertexArray(vao);
-      [field, halo, blur, composite].forEach((item) =>
-        gl.deleteProgram(item.program),
-      );
+      cleanupResources();
       // Não chamar loseContext() aqui: no <StrictMode> (dev) o efeito roda duas vezes
       // no mesmo canvas, e getContext() devolveria o contexto já perdido (fundo em branco).
     };
@@ -981,7 +1088,7 @@ const GradientASCII = ({
   useEffect(() => {
     settingsRef.current = settings;
     wakeRef.current?.();
-  });
+  }, [settings]);
 
   return (
     <div

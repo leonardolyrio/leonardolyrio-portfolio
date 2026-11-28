@@ -1,6 +1,19 @@
 import { Code, GraduationCap } from "lucide-react";
 import profilePhoto from "../assets/photo.webp";
 
+const SKILLS = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "React",
+  "Tailwind CSS",
+  "VS Code",
+  "Terminal",
+  "Git",
+  "GitHub",
+  "Linux",
+] as const;
+
 function AboutContent() {
   return (
     <section className="flex flex-col items-center gap-16 md:gap-24 px-6 py-16 md:py-24 w-full max-w-5xl mx-auto">
@@ -11,6 +24,10 @@ function AboutContent() {
             <img
               src={profilePhoto}
               alt="Foto de perfil de Leonardo"
+              width={736}
+              height={736}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -21,9 +38,9 @@ function AboutContent() {
         </div>
 
         <div className="md:col-span-8 flex flex-col gap-6">
-          <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-zinc-900 leading-tight">
+          <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-zinc-900 leading-tight">
             Transformando ideias em experiências digitais memoráveis.
-          </h2>
+          </h1>
           <div className="space-y-4 text-[clamp(1rem,1.5vw,1.125rem)] leading-relaxed text-zinc-600">
             <p>
               Olá, me chamo Leonardo Lyrio. Sou um desenvolvedor frontend em constante evolução, focando meus estudos em JavaScript e React para criar interfaces modernas e fluidas. Meu objetivo agora é consolidar minha base no front para, em breve, avançar para o backend com Node.js e Cloud, me tornando um desenvolvedor Fullstack.
@@ -58,7 +75,7 @@ function AboutContent() {
             <h3 className="text-lg font-semibold">Habilidades</h3>
           </div>
           <div className="flex flex-wrap gap-2">
-            {["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "VS Code", "Terminal", "Git", "GitHub", "Linux"].map((skill) => (
+            {SKILLS.map((skill) => (
               <span key={skill} className="px-3 py-1 bg-white border border-zinc-200 rounded-full text-xs font-medium text-zinc-600">
                 {skill}
               </span>

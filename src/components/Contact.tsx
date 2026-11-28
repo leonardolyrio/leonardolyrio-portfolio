@@ -1,60 +1,19 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import GradientASCII from "./GradientASCII";
-import { Mail, Copy, Check, ArrowRight } from "lucide-react";
+import CopyEmailButton from "./CopyEmailButton";
+import { Mail, ArrowRight } from "lucide-react";
 import { LinkedIn } from "./icons/LinkedIn";
 import { GitHub } from "./icons/GitHub";
+import { ASCII_BG_PROPS, SOCIAL_LINKS } from "../data/profile";
 
 function Contact() {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
-
-  const handleCopy = async () => {
-    const email = "leonardolyrio.contato@gmail.com";
-
-    // Abre o cliente de e-mail padrão do usuário
-    window.location.href = `mailto:${email}`;
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = email;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-9999px";
-        textArea.style.top = "0";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
-      }
-      setIsCopied(true);
-    } catch (err) {
-      console.error("Erro ao copiar texto: ", err);
-    }
-
-    setTimeout(() => {
-      setIsCopied(false);
-    }, 2000);
-  };
 
   return (
     <section className="flex flex-col items-center justify-center px-4 py-16 md:py-24 w-full">
       <div className="w-full max-w-5xl relative isolate overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12 md:gap-16 px-6 py-12 md:p-10 border border-zinc-200/80 rounded-[2.5rem] shadow-sm">
         {/* Background Animation */}
         <div className="pointer-events-none absolute inset-0 -z-10">
-          <GradientASCII
-            lightMode
-            colors={["#3b82f6", "#93c5fd", "#bfdbfe", "#e0f2fe"]}
-            shape="horizon"
-            characters=" =+xX0S8#@"
-            cellSize={16}
-            density={0.8}
-            gradientOpacity={1}
-            glyphOpacity={0.7}
-          />
+          <GradientASCII {...ASCII_BG_PROPS} />
         </div>
 
         {/* Textos e Botões (Alinhados à esquerda) */}
@@ -68,68 +27,14 @@ function Contact() {
             </p>
           </div>
 
-          <div className="relative flex items-center justify-start text-[14.5px] font-medium text-white mt-2 mb-12">
-            <button
-              onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
-              onClick={handleCopy}
-              className="flex items-center gap-1 px-5 py-3 bg-zinc-950 rounded-xl shadow-sm cursor-pointer transition-all duration-300 hover:bg-zinc-800 shrink-0 z-10"
-            >
-              {/* Ícones empilhados com blur e transição suave */}
-              <div className="relative w-5 h-5 flex items-center justify-center">
-                {/* Container para Mail e Copy - some quando isCopied é true */}
-                <div
-                  className={`relative w-full h-full transition-all duration-300 flex items-center justify-center ${isCopied ? "opacity-0 scale-50 blur-md" : "opacity-100 scale-100 blur-0"}`}
-                >
-                  {/* Ícone Mail - some no hover */}
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${isHovered ? "opacity-0 scale-50 blur-md" : "opacity-100 scale-100 blur-0"}`}
-                  >
-                    <Mail className="w-4.5 h-4.5" />
-                  </div>
-                  {/* Ícone Copy - aparece no hover */}
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${isHovered ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-50 blur-md"}`}
-                  >
-                    <Copy className="w-4.5 h-4.5" />
-                  </div>
-                </div>
-
-                {/* Ícone de Check - aparece ao copiar */}
-                <div
-                  className={`absolute inset-0 transition-all duration-300 flex items-center justify-center ${isCopied ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-50 blur-md"}`}
-                >
-                  <Check className="w-4.5 h-4.5" />
-                </div>
-              </div>
-
-              {/* Textos com blur e larguras controladas para o botão expandir */}
-              <div className="relative flex items-center overflow-hidden">
-                {/* Texto 'Contato' - Define a largura inicial e some com blur */}
-                <span
-                  className={`transition-all duration-500 whitespace-nowrap ${isHovered ? "max-w-0 opacity-0 blur-md -translate-y-1 overflow-hidden" : "max-w-25 opacity-100 blur-0 translate-y-0"}`}
-                >
-                  Contato
-                </span>
-
-                {/* Texto Email - Expande a largura e aparece com blur */}
-                <span
-                  className={`transition-all duration-500 whitespace-nowrap ${isHovered ? "max-w-75 opacity-100 blur-0 translate-y-0" : "max-w-0 opacity-0 blur-md translate-y-1 overflow-hidden"}`}
-                >
-                  leonardolyrio.contato@gmail.com
-                </span>
-              </div>
-            </button>
+          <div className="flex flex-wrap items-start content-start justify-start gap-3 min-h-28 text-[14.5px] font-medium text-white mt-2">
+            <CopyEmailButton variant="contact" />
             <Link
               to="/projects"
-              className={`group absolute top-0 left-0 flex items-center gap-2 px-5 py-3 bg-white/90 backdrop-blur-sm border border-zinc-200 rounded-xl shadow-sm text-zinc-800 hover:bg-white transition-all duration-500 shrink-0 whitespace-nowrap ${
-                isHovered
-                  ? "translate-x-0 translate-y-15 opacity-100"
-                  : "translate-x-36.25 translate-y-0 opacity-100"
-              }`}
+              className="group flex items-center gap-2 px-5 py-3 bg-white/90 backdrop-blur-sm border border-zinc-200 rounded-xl shadow-sm text-zinc-800 hover:bg-white transition-colors duration-200 shrink-0 whitespace-nowrap"
             >
               Veja os projetos
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -140,16 +45,19 @@ function Contact() {
             <ul className="flex items-center gap-4">
               <li>
                 <a
-                  href="#"
+                  href={SOCIAL_LINKS.email}
+                  aria-label="Enviar e-mail para Leonardo Lyrio"
                   className="group w-12 h-12 flex items-center justify-center border border-zinc-200 rounded-xl hover:border-zinc-300 hover:bg-zinc-50 transition-all duration-200"
                 >
-                  <Mail className="w-5 h-5 text-zinc-600 group-hover:text-zinc-900" />
+                  <Mail className="w-5 h-5 text-zinc-600 group-hover:text-zinc-900" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/in/leonardolyrio"
+                  href={SOCIAL_LINKS.linkedin}
                   target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Perfil de Leonardo Lyrio no LinkedIn"
                   className="group w-12 h-12 flex items-center justify-center border border-zinc-200 rounded-xl hover:border-zinc-300 hover:bg-zinc-50 transition-all duration-200"
                 >
                   <LinkedIn className="w-5 h-5 text-zinc-600 group-hover:text-zinc-900" />
@@ -157,8 +65,10 @@ function Contact() {
               </li>
               <li>
                 <a
-                  href="https://github.com/leonardolyrio"
+                  href={SOCIAL_LINKS.github}
                   target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Perfil de Leonardo Lyrio no GitHub"
                   className="group w-12 h-12 flex items-center justify-center border border-zinc-200 rounded-xl hover:border-zinc-300 hover:bg-zinc-50 transition-all duration-200"
                 >
                   <GitHub className="w-5 h-5 text-zinc-600 group-hover:text-zinc-900" />

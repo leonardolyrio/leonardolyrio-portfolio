@@ -56,10 +56,11 @@ function Navbar() {
 
   const navRef = useRef<HTMLElement>(null);
   const tabRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const hasInitializedRef = useRef(false);
+  const rectsRef = useRef<TabRect[]>([]);
   const isDraggingRef = useRef(false);
   const suppressClickRef = useRef(false);
   const dragTargetIndexRef = useRef<number | null>(null);
+  const prevActiveIndexRef = useRef<number | null>(null);
 
   const [rects, setRects] = useState<TabRect[]>([]);
   const [dragTargetPath, setDragTargetPath] = useState<string | null>(null);
@@ -72,6 +73,12 @@ function Navbar() {
     return idx >= 0 ? idx : 0;
   }, [location.pathname]);
 
+  const activeIndexRef = useRef(activeIndex);
+
+  useLayoutEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
   const measureTabs = useCallback(() => {
     const nextRects = NAV_LINKS.map((_, index) => {
       const el = tabRefs.current[index];
@@ -82,10 +89,28 @@ function Navbar() {
       };
     });
 
-    if (nextRects.every((r) => r.width > 0)) {
-      setRects(nextRects);
+    if (!nextRects.every((r) => r.width > 0)) return;
+
+    const prev = rectsRef.current;
+    const unchanged =
+      prev.length === nextRects.length &&
+      prev.every(
+        (r, i) =>
+          r.left === nextRects[i].left && r.width === nextRects[i].width,
+      );
+    if (unchanged) return;
+
+    if (prev.length === 0) {
+      const initialRect = nextRects[activeIndexRef.current];
+      if (initialRect) {
+        pillX.jump(initialRect.left);
+        pillWidth.jump(initialRect.width);
+      }
     }
-  }, []);
+
+    rectsRef.current = nextRects;
+    setRects(nextRects);
+  }, [pillX, pillWidth]);
 
   useLayoutEffect(() => {
     measureTabs();
@@ -113,13 +138,17 @@ function Navbar() {
     const targetRect = rects[activeIndex];
     if (!targetRect || isDraggingRef.current) return;
 
-    if (!hasInitializedRef.current) {
-      hasInitializedRef.current = true;
+    if (
+      prevActiveIndexRef.current === null ||
+      prevActiveIndexRef.current === activeIndex
+    ) {
+      prevActiveIndexRef.current = activeIndex;
       pillX.jump(targetRect.left);
       pillWidth.jump(targetRect.width);
       return;
     }
 
+    prevActiveIndexRef.current = activeIndex;
     const xControls = animate(pillX, targetRect.left, PILL_TRANSITION);
     const widthControls = animate(
       pillWidth,
@@ -199,11 +228,12 @@ function Navbar() {
     <nav
       ref={navRef}
       aria-label="Navegação principal"
-      className="fixed top-5 inset-x-0 mx-auto w-fit z-10 flex justify-center gap-1.5 p-1.5 bg-white rounded-full shadow-sm text-[14px] select-none"
+      className="fixed top-5 inset-x-0 mx-auto w-fit z-10 flex justify-center gap-1.5 p-1.5 bg-white rounded-full shadow-sm text-[14px] select-none animate-nav-enter"
     >
       {hasMeasured && (
         <m.div
           aria-hidden="true"
+          initial={false}
           drag="x"
           dragControls={dragControls}
           dragConstraints={dragConstraints}

@@ -42,3 +42,71 @@ html.lenis, html.lenis body {
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
+
+@keyframes navEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPhotoIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-nav-enter {
+  animation: navEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 50ms backwards;
+}
+
+.animate-hero-2 {
+  animation: heroFadeUp 400ms cubic-bezier(0.22, 1, 0.36, 1) 110ms backwards;
+}
+
+.animate-hero-3 {
+  animation: heroFadeUp 400ms cubic-bezier(0.22, 1, 0.36, 1) 170ms backwards;
+}
+
+.animate-hero-4 {
+  animation: heroFadeUp 400ms cubic-bezier(0.22, 1, 0.36, 1) 230ms backwards;
+}
+
+.animate-hero-photo {
+  animation: heroPhotoIn 440ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nav-enter,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-hero-photo {
+    animation: none;
+  }
+}

@@ -14,22 +14,22 @@ function Hero() {
       </div>
 
       <div className="flex flex-col gap-5 text-left flex-1 max-w-3xl w-full">
-        <span className="text-lg font-medium text-zinc-900">
+        <span className="text-lg font-medium text-zinc-900 animate-hero-1">
           Olá 👋, Eu sou Leonardo
         </span>
 
         <div className="flex flex-col gap-3">
-          <h1 className="text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.05] tracking-tight text-zinc-900">
+          <h1 className="text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.05] tracking-tight text-zinc-900 animate-hero-2">
             <span className="md:whitespace-nowrap">Frontend developer</span>{" "}
             <br className="hidden md:block" /> & Entusiasta de IA
           </h1>
-          <p className="max-w-full text-[clamp(1.125rem,2vw,1.25rem)] leading-relaxed text-zinc-700">
+          <p className="max-w-full text-[clamp(1.125rem,2vw,1.25rem)] leading-relaxed text-zinc-700 animate-hero-3">
             Desenvolvedor independente focado em interfaces que transmitem
             calma, são bem pensadas e discretamente rápidas.
           </p>
         </div>
 
-        <div className="flex flex-row flex-wrap items-start content-start justify-start gap-4 mt-2 min-h-28 xl:min-h-0 text-[14px] sm:text-[15px] text-white">
+        <div className="flex flex-row flex-wrap items-start content-start justify-start gap-4 mt-2 min-h-28 xl:min-h-0 text-[14px] sm:text-[15px] text-white animate-hero-4">
           <CopyEmailButton variant="hero" />
           <Link
             to="/projects"
@@ -48,7 +48,7 @@ function Hero() {
         height={736}
         fetchPriority="high"
         decoding="async"
-        className="w-full max-w-full sm:max-w-md md:max-w-[clamp(20rem,35vw,28rem)] rounded-3xl border-4 md:border-5 border-white shadow-sm h-auto object-cover shrink-0"
+        className="w-full max-w-full sm:max-w-md md:max-w-[clamp(20rem,35vw,28rem)] rounded-3xl border-4 md:border-5 border-white shadow-sm h-auto object-cover shrink-0 animate-hero-photo"
       />
     </section>
   );

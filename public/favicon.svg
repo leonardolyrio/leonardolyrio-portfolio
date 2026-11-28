@@ -1,14 +1,5 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="110" fill="black"/>
-  <text
-    x="50%"
-    y="50%"
-    dominant-baseline="central"
-    text-anchor="middle"
-    fill="white"
-    font-family="Arial, sans-serif"
-    font-weight="bold"
-    font-size="300">
-    L
-  </text>
+  <rect width="512" height="512" rx="110" fill="#000000"/>
+  <path d="M 184 116 L 232 116 L 232 324 L 364 324 L 364 368 L 336 396 L 156 396 L 156 144 Z" fill="#FFFFFF"/>
+  <rect x="312" y="116" width="52" height="52" rx="14" fill="#A1A1AA"/>
 </svg>

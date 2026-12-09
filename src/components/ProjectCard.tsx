@@ -6,6 +6,7 @@ export interface ProjectItem {
   name: string;
   subtitle: string;
   description: string;
+  role: string;
   photo: string;
   domain: string;
   category: string;
@@ -60,6 +61,9 @@ function ProjectCard({ project }: ProjectCardProps) {
 
         <p className="text-sm leading-relaxed text-zinc-600 mt-2 line-clamp-3">
           {project.description}
+        </p>
+        <p className="text-xs leading-relaxed text-zinc-500 mt-2">
+          {project.role}
         </p>
 
         {/* Stack de Tecnologias */}

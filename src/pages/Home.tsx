@@ -3,13 +3,15 @@ import ProjectsGrid from "../sections/ProjectsGrid";
 import Contact from "../components/Contact";
 import { Reveal } from "../components/Reveal";
 import { PageSEO } from "../components/PageSEO";
+import { useLanguage } from "../i18n-context";
 
 function Home() {
+  const { t } = useLanguage();
   return (
     <main>
       <PageSEO
-        title="Leonardo Lyrio | Full Stack Developer in training"
-        description="Portfólio de Leonardo Lyrio, desenvolvedor full stack em formação. Projetos web, experimentos com código e interfaces com atenção aos detalhes."
+        title={t.seo.homeTitle}
+        description={t.seo.homeDescription}
         path="/"
       />
 

@@ -10,7 +10,19 @@ const OPTIONS: { value: Language; short: string }[] = [
 function LanguageToggle() {
   const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scrolled = window.scrollY > 80;
+      setIsScrolled(scrolled);
+      if (scrolled && window.innerWidth < 640) setIsOpen(false);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -33,7 +45,11 @@ function LanguageToggle() {
   return (
     <div
       ref={containerRef}
-      className="fixed top-[24px] right-4 z-20 max-[380px]:top-[96px] sm:right-6"
+      className={`fixed top-[24px] right-4 z-20 transition-all duration-300 max-[380px]:top-[96px] sm:right-6 ${
+        isScrolled
+          ? "max-sm:pointer-events-none max-sm:-translate-y-2 max-sm:opacity-0"
+          : ""
+      }`}
     >
       <button
         type="button"

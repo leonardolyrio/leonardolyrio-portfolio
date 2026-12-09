@@ -1,6 +1,6 @@
 # Leonardo Lyrio — Portfolio
 
-![Preview do portfólio](./public/preview.webp)
+![Preview do portfólio](./public/preview-2026.webp)
 
 Meu portfólio pessoal para apresentar projetos, experimentos e minha evolução como **desenvolvedor full stack em formação**.
 

@@ -8,9 +8,9 @@ function Projects() {
   return (
     <main className="min-h-screen bg-white sm:m-2 sm:rounded-t-4xl overflow-hidden">
       <PageSEO
-        title="Projetos | Leonardo Lyrio – Frontend Developer"
+        title="Projetos | Leonardo Lyrio – Full Stack Developer in training"
         ogTitle="Meus Projetos | Leonardo Lyrio"
-        description="Confira os projetos desenvolvidos por Leonardo Lyrio com foco em performance, design limpo, responsividade e excelente experiência de uso."
+        description="Projetos e experimentos de Leonardo Lyrio: sites, código e interfaces construídas com atenção aos detalhes."
         path="/projects"
       />
 

@@ -8,8 +8,8 @@ function Home() {
   return (
     <main>
       <PageSEO
-        title="Leonardo Lyrio | Frontend Developer"
-        description="Explore o portfólio de Leonardo Lyrio, desenvolvedor frontend e entusiasta de IA. Conheça projetos web modernos, performáticos e bem estruturados."
+        title="Leonardo Lyrio | Full Stack Developer in training"
+        description="Portfólio de Leonardo Lyrio, desenvolvedor full stack em formação. Projetos web, experimentos com código e interfaces com atenção aos detalhes."
         path="/"
       />
 

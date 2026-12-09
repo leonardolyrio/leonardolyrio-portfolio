@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import project1Photo from "../assets/barbearia-casa-do-corte-banner.webp";
 import asciiArtPhoto from "../assets/ascii-art-banner.webp";
+import asciiArtHover from "../assets/ascii-art-hover.webp";
 import { ArrowRight } from "lucide-react";
 import ProjectCard, { type ProjectItem } from "../components/ProjectCard";
 import { useLanguage } from "../i18n-context";
@@ -12,7 +13,7 @@ const PROJECTS: Omit<ProjectItem, "subtitle" | "description" | "role" | "categor
     photo: project1Photo,
     domain: "barbearia-casa-do-corte.vercel.app",
     year: "2026",
-    stack: ["React", "Tailwind CSS", "JavaScript"],
+    stack: ["HTML", "CSS", "JavaScript"],
     githubUrl: "https://github.com/leonardolyrio/barbearia-casa-do-corte",
     liveUrl: "https://barbearia-casa-do-corte.vercel.app/",
   },
@@ -20,6 +21,7 @@ const PROJECTS: Omit<ProjectItem, "subtitle" | "description" | "role" | "categor
     id: "2",
     name: "ASCII Art",
     photo: asciiArtPhoto,
+    hoverPhoto: asciiArtHover,
     domain: "github.com/leonardolyrio/ascii-art",
     year: "2026",
     stack: ["Python", "NumPy", "pygame-ce"],

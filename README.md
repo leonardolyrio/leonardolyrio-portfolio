@@ -1,10 +1,10 @@
-# Leonardo Lyrio | Frontend Developer Portfolio
+# Leonardo Lyrio | Full Stack Developer in training — Portfolio
 
 ![Preview do Projeto](./public/preview.webp)
 
 ## [Visite o Site](https://leonardolyrio.vercel.app)
 
-Meu portfólio profissional para apresentar meus projetos e habilidades em frontend. O foco aqui foi criar uma interface moderna, responsiva e com carregamento rápido.
+Meu portfólio para apresentar projetos, experimentos e minha evolução como desenvolvedor full stack em formação. O foco aqui foi criar uma interface responsiva, com atenção aos detalhes e carregamento rápido.
 
 ---
 

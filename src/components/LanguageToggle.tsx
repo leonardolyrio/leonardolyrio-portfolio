@@ -93,7 +93,7 @@ function LanguageToggle() {
                   window.setTimeout(() => {
                     setIsOpen(false);
                     setIsSelecting(false);
-                  }, 1000);
+                  }, 450);
                 }}
                 className={`relative flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                   active
@@ -105,7 +105,7 @@ function LanguageToggle() {
                   <m.span
                     layoutId="language-pill"
                     className="absolute inset-0 rounded-lg bg-zinc-950"
-                    transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
                 <span className="relative z-10">

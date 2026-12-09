@@ -30,22 +30,22 @@ export const translations = {
       githubLabel: (name: string) => `Ver código-fonte de ${name} no GitHub`,
       githubTitle: "Ver repositório no GitHub",
       liveLabel: (name: string) => `Ver projeto ${name} ao vivo`,
-      items: [
-        {
+      items: {
+        "casa-do-corte": {
           subtitle: "Site moderno e funcional para barbearia",
           description:
             "Interface focada em conversão, com fluxo de agendamento simplificado e design responsivo.",
           role: "Direção, testes e refinamento meus",
           category: "Web & Design",
         },
-        {
+        "ascii-art": {
           subtitle: "Animações procedurais em ASCII para Reels",
           description:
             "Coleção de cenas animadas em ASCII, incluindo Gargantua, globo de neve e trenó do Papai Noel, exportadas em vídeo vertical.",
           role: "Ideias e direção visual minhas",
           category: "Experimento",
         },
-      ],
+      },
     },
     about: {
       role: "Desenvolvedor full stack em formação",
@@ -112,22 +112,22 @@ export const translations = {
       githubLabel: (name: string) => `View ${name} source code on GitHub`,
       githubTitle: "View repository on GitHub",
       liveLabel: (name: string) => `View the ${name} project live`,
-      items: [
-        {
+      items: {
+        "casa-do-corte": {
           subtitle: "Modern, functional barbershop website",
           description:
             "Conversion-focused interface with a simplified booking flow and responsive design.",
           role: "Direction, testing and refinement by me",
           category: "Web & Design",
         },
-        {
+        "ascii-art": {
           subtitle: "Procedural ASCII animations for Reels",
           description:
             "A collection of animated ASCII scenes, including Gargantua, a snow globe and Santa's sleigh, exported as vertical video.",
           role: "Ideas and visual direction by me",
           category: "Experiment",
         },
-      ],
+      },
     },
     about: {
       role: "Full stack developer in training",

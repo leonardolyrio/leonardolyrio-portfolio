@@ -20,12 +20,12 @@ function Hero() {
 
         <div className="flex flex-col gap-3">
           <h1 className="text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.05] tracking-tight text-zinc-900 animate-hero-2">
-            <span className="md:whitespace-nowrap">Frontend developer</span>{" "}
-            <br className="hidden md:block" /> & Entusiasta de IA
+            <span className="md:whitespace-nowrap">Full stack developer</span>{" "}
+            <br className="hidden md:block" /> in training
           </h1>
           <p className="max-w-full text-[clamp(1.125rem,2vw,1.25rem)] leading-relaxed text-zinc-700 animate-hero-3">
-            Desenvolvedor independente focado em interfaces que transmitem
-            calma, são bem pensadas e discretamente rápidas.
+            Construo interfaces com atenção aos detalhes, animações e
+            transições, enquanto aprofundo JavaScript, React e Node.js.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ function Hero() {
 
       <img
         src={profilePhoto}
-        alt="Foto de perfil de Leonardo, Desenvolvedor Frontend"
+        alt="Gatinho tigrado na grama, imagem de perfil de Leonardo Lyrio"
         width={736}
         height={736}
         fetchPriority="high"

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import project1Photo from "../assets/barbearia-casa-do-corte-banner.webp";
+import asciiArtPhoto from "../assets/ascii-art-banner.webp";
 import { ArrowRight } from "lucide-react";
 import ProjectCard, { type ProjectItem } from "../components/ProjectCard";
 
@@ -9,7 +10,8 @@ const PROJECTS: ProjectItem[] = [
     name: "Casa do Corte",
     subtitle: "Site moderno e funcional para barbearia",
     description:
-      "Criei uma interface focada em conversão, com fluxo de agendamento simplificado e design responsivo.",
+      "Interface focada em conversão, com fluxo de agendamento simplificado e design responsivo.",
+    role: "Direção, testes e refinamento meus",
     photo: project1Photo,
     domain: "barbearia-casa-do-corte.vercel.app",
     category: "Web & Design",
@@ -17,6 +19,21 @@ const PROJECTS: ProjectItem[] = [
     stack: ["React", "Tailwind CSS", "JavaScript"],
     githubUrl: "https://github.com/leonardolyrio/barbearia-casa-do-corte",
     liveUrl: "https://barbearia-casa-do-corte.vercel.app/",
+  },
+  {
+    id: "2",
+    name: "ASCII Art",
+    subtitle: "Animações procedurais em ASCII para Reels",
+    description:
+      "Coleção de cenas animadas em ASCII, incluindo Gargantua, globo de neve e trenó do Papai Noel, exportadas em vídeo vertical.",
+    role: "Ideias e direção visual minhas",
+    photo: asciiArtPhoto,
+    domain: "github.com/leonardolyrio/ascii-art",
+    category: "Experimento",
+    year: "2026",
+    stack: ["Python", "NumPy", "pygame-ce"],
+    githubUrl: "https://github.com/leonardolyrio/ascii-art",
+    liveUrl: "https://github.com/leonardolyrio/ascii-art",
   },
 ];
 

@@ -9,12 +9,9 @@ import {
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { animate, m, useDragControls, useMotionValue } from "framer-motion";
 import { preloadAllRoutes, ROUTE_PRELOADERS } from "../data/routes";
+import { useLanguage } from "../i18n-context";
 
-const NAV_LINKS = [
-  { name: "Home", path: "/" },
-  { name: "Projetos", path: "/projects" },
-  { name: "Sobre", path: "/about" },
-] as const;
+const NAV_PATHS = ["/", "/projects", "/about"] as const;
 
 const PILL_TRANSITION = {
   type: "spring",
@@ -50,6 +47,12 @@ function findClosestTabIndex(rects: TabRect[], pillCenterX: number): number {
 }
 
 function Navbar() {
+  const { t } = useLanguage();
+  const NAV_LINKS = [
+    { name: t.nav.home, path: NAV_PATHS[0] },
+    { name: t.nav.projects, path: NAV_PATHS[1] },
+    { name: t.nav.about, path: NAV_PATHS[2] },
+  ] as const;
   const location = useLocation();
   const navigate = useNavigate();
   const dragControls = useDragControls();
@@ -69,7 +72,7 @@ function Navbar() {
   const pillWidth = useMotionValue(0);
 
   const activeIndex = useMemo(() => {
-    const idx = NAV_LINKS.findIndex((link) => link.path === location.pathname);
+    const idx = NAV_PATHS.findIndex((path) => path === location.pathname);
     return idx >= 0 ? idx : 0;
   }, [location.pathname]);
 
@@ -80,7 +83,7 @@ function Navbar() {
   }, [activeIndex]);
 
   const measureTabs = useCallback(() => {
-    const nextRects = NAV_LINKS.map((_, index) => {
+    const nextRects = NAV_PATHS.map((_, index) => {
       const el = tabRefs.current[index];
       if (!el) return { left: 0, width: 0 };
       return {
@@ -227,7 +230,7 @@ function Navbar() {
   return (
     <nav
       ref={navRef}
-      aria-label="Navegação principal"
+      aria-label={t.nav.label}
       className="fixed top-5 inset-x-0 mx-auto w-fit z-10 flex justify-center gap-1.5 p-1.5 bg-white rounded-full shadow-sm text-[14px] select-none animate-nav-enter"
     >
       {hasMeasured && (

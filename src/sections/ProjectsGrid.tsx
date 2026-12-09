@@ -1,35 +1,28 @@
 import { Link } from "react-router-dom";
 import project1Photo from "../assets/barbearia-casa-do-corte-banner.webp";
 import asciiArtPhoto from "../assets/ascii-art-banner.webp";
+import asciiArtHover from "../assets/ascii-art-hover.webp";
 import { ArrowRight } from "lucide-react";
 import ProjectCard, { type ProjectItem } from "../components/ProjectCard";
+import { useLanguage } from "../i18n-context";
 
-const PROJECTS: ProjectItem[] = [
+const PROJECTS: Omit<ProjectItem, "subtitle" | "description" | "role" | "category">[] = [
   {
-    id: "1",
+    id: "casa-do-corte",
     name: "Casa do Corte",
-    subtitle: "Site moderno e funcional para barbearia",
-    description:
-      "Interface focada em conversão, com fluxo de agendamento simplificado e design responsivo.",
-    role: "Direção, testes e refinamento meus",
     photo: project1Photo,
     domain: "barbearia-casa-do-corte.vercel.app",
-    category: "Web & Design",
     year: "2026",
-    stack: ["React", "Tailwind CSS", "JavaScript"],
+    stack: ["HTML", "CSS", "JavaScript"],
     githubUrl: "https://github.com/leonardolyrio/barbearia-casa-do-corte",
     liveUrl: "https://barbearia-casa-do-corte.vercel.app/",
   },
   {
-    id: "2",
+    id: "ascii-art",
     name: "ASCII Art",
-    subtitle: "Animações procedurais em ASCII para Reels",
-    description:
-      "Coleção de cenas animadas em ASCII, incluindo Gargantua, globo de neve e trenó do Papai Noel, exportadas em vídeo vertical.",
-    role: "Ideias e direção visual minhas",
     photo: asciiArtPhoto,
+    hoverPhoto: asciiArtHover,
     domain: "github.com/leonardolyrio/ascii-art",
-    category: "Experimento",
     year: "2026",
     stack: ["Python", "NumPy", "pygame-ce"],
     githubUrl: "https://github.com/leonardolyrio/ascii-art",
@@ -46,17 +39,24 @@ function ProjectsGrid({
   limit?: number;
   headingAs?: "h1" | "h2";
 }) {
-  const displayedProjects = limit ? PROJECTS.slice(0, limit) : PROJECTS;
+  const { t } = useLanguage();
+  const localizedProjects: ProjectItem[] = PROJECTS.map((project) => ({
+    ...project,
+    ...t.projects.items[project.id as keyof typeof t.projects.items],
+  }));
+  const displayedProjects = limit
+    ? localizedProjects.slice(0, limit)
+    : localizedProjects;
 
   return (
     <section className="flex flex-col items-center gap-12 md:gap-16 px-6 py-16 md:py-24 w-full">
       {/* Cabeçalho da Seção */}
       <div className="flex flex-col items-center gap-4 text-center">
         <Heading className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-tight text-zinc-900">
-          Meus Projetos
+          {t.projects.title}
         </Heading>
         <p className="max-w-150 text-[clamp(1rem,1.5vw,1.125rem)] leading-relaxed text-zinc-600">
-          Uma seleção de projetos, desde experimentos simples até sistemas mais estruturados.
+          {t.projects.description}
         </p>
       </div>
 
@@ -73,7 +73,7 @@ function ProjectsGrid({
           to="/projects"
           className="group flex items-center gap-2 px-5 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-800 shadow-sm hover:bg-zinc-50 transition-colors cursor-pointer mt-4"
         >
-          Ver todos os projetos
+          {t.projects.viewAll}
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true" />
         </Link>
       )}

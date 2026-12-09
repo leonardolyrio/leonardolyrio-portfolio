@@ -5,8 +5,10 @@ import { Mail, ArrowRight } from "lucide-react";
 import { LinkedIn } from "./icons/LinkedIn";
 import { GitHub } from "./icons/GitHub";
 import { ASCII_BG_PROPS, SOCIAL_LINKS } from "../data/profile";
+import { useLanguage } from "../i18n-context";
 
 function Contact() {
+  const { t } = useLanguage();
 
   return (
     <section className="flex flex-col items-center justify-center px-4 py-16 md:py-24 w-full">
@@ -20,10 +22,10 @@ function Contact() {
         <div className="flex flex-col gap-8 w-full md:w-1/2 text-left">
           <div className="flex flex-col gap-4">
             <h2 className="text-[clamp(2.5rem,5vw,3.5rem)] font-semibold tracking-tight text-zinc-900 leading-tight">
-              Vamos nos conectar
+              {t.contact.title}
             </h2>
             <p className="max-w-105 text-[clamp(1rem,1.5vw,1.125rem)] leading-relaxed text-zinc-700">
-              Estou aberto a discutir novos projetos, ideias ou oportunidades. Entre em contato!
+              {t.contact.description}
             </p>
           </div>
 
@@ -33,7 +35,7 @@ function Contact() {
               to="/projects"
               className="group flex items-center gap-2 px-5 py-3 bg-white/90 backdrop-blur-sm border border-zinc-200 rounded-xl shadow-sm text-zinc-800 hover:bg-white transition-colors duration-200 shrink-0 whitespace-nowrap"
             >
-              Veja os projetos
+              {t.contact.projects}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true" />
             </Link>
           </div>
@@ -46,7 +48,7 @@ function Contact() {
               <li>
                 <a
                   href={SOCIAL_LINKS.email}
-                  aria-label="Enviar e-mail para Leonardo Lyrio"
+                  aria-label={t.contact.emailLabel}
                   className="group w-12 h-12 flex items-center justify-center border border-zinc-200 rounded-xl hover:border-zinc-300 hover:bg-zinc-50 transition-all duration-200"
                 >
                   <Mail className="w-5 h-5 text-zinc-600 group-hover:text-zinc-900" aria-hidden="true" />
@@ -57,7 +59,7 @@ function Contact() {
                   href={SOCIAL_LINKS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Perfil de Leonardo Lyrio no LinkedIn"
+                  aria-label={t.contact.linkedinLabel}
                   className="group w-12 h-12 flex items-center justify-center border border-zinc-200 rounded-xl hover:border-zinc-300 hover:bg-zinc-50 transition-all duration-200"
                 >
                   <LinkedIn className="w-5 h-5 text-zinc-600 group-hover:text-zinc-900" />
@@ -68,7 +70,7 @@ function Contact() {
                   href={SOCIAL_LINKS.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Perfil de Leonardo Lyrio no GitHub"
+                  aria-label={t.contact.githubLabel}
                   className="group w-12 h-12 flex items-center justify-center border border-zinc-200 rounded-xl hover:border-zinc-300 hover:bg-zinc-50 transition-all duration-200"
                 >
                   <GitHub className="w-5 h-5 text-zinc-600 group-hover:text-zinc-900" />

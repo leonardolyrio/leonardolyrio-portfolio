@@ -3,14 +3,16 @@ import Contact from "../components/Contact";
 import PageHero from "../sections/PageHero";
 import { Reveal } from "../components/Reveal";
 import { PageSEO } from "../components/PageSEO";
+import { useLanguage } from "../i18n-context";
 
 function About() {
+  const { t } = useLanguage();
   return (
     <main className="min-h-screen bg-white sm:m-2 sm:rounded-t-4xl overflow-hidden">
       <PageSEO
-        title="Sobre Mim | Leonardo Lyrio – Full Stack Developer in training"
-        ogTitle="Sobre Mim | Leonardo Lyrio"
-        description="Conheça Leonardo Lyrio, desenvolvedor full stack em formação, sua base em HTML, CSS e Tailwind e os estudos atuais em JavaScript, React, Node.js e Linux."
+        title={t.seo.aboutTitle}
+        ogTitle={t.seo.aboutOgTitle}
+        description={t.seo.aboutDescription}
         path="/about"
       />
 

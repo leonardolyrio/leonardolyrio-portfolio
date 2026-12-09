@@ -2,6 +2,7 @@ import { useEffect, Suspense, lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { LazyMotion } from "framer-motion";
 import Navbar from "./components/Navbar";
+import LanguageToggle from "./components/LanguageToggle";
 import Lenis from "lenis";
 import ScrollToTop from "./components/ScrollToTop";
 
@@ -58,6 +59,7 @@ function App() {
       <div className="lenis">
         <ScrollToTop />
         <Navbar />
+        <LanguageToggle />
 
         <Suspense fallback={<div className="h-screen w-full bg-white" />}>
           <Routes>

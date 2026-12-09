@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import { Check, Copy, Mail } from "lucide-react";
 import { CONTACT_EMAIL } from "../data/profile";
+import { useLanguage } from "../i18n-context";
 
 interface CopyEmailButtonProps {
   variant?: "hero" | "contact";
@@ -17,6 +18,7 @@ function CopyEmailButton({
   variant = "hero",
   className = "",
 }: CopyEmailButtonProps) {
+  const { t } = useLanguage();
   const [isHovered, setIsHovered] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [widths, setWidths] = useState<{ label: number; email: number } | null>(
@@ -138,8 +140,8 @@ function CopyEmailButton({
         onClick={handleCopy}
         aria-label={
           isCopied
-            ? `E-mail ${CONTACT_EMAIL} copiado para a área de transferência`
-            : `Copiar e-mail ${CONTACT_EMAIL}`
+            ? t.contactButton.copied(CONTACT_EMAIL)
+            : t.contactButton.copy(CONTACT_EMAIL)
         }
         className={`${buttonBaseClass} ${className}`.trim()}
       >
@@ -199,7 +201,7 @@ function CopyEmailButton({
                 : "opacity-100 blur-0 translate-y-0"
             }`}
           >
-            Contato
+            {t.contactButton.label}
           </span>
 
           <span
@@ -218,7 +220,7 @@ function CopyEmailButton({
 
       <span className="sr-only" aria-live="polite">
         {isCopied
-          ? `E-mail ${CONTACT_EMAIL} copiado para a área de transferência.`
+          ? t.contactButton.copied(CONTACT_EMAIL)
           : ""}
       </span>
     </>

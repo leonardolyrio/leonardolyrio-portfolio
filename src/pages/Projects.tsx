@@ -3,14 +3,16 @@ import Contact from "../components/Contact";
 import PageHero from "../sections/PageHero";
 import { Reveal } from "../components/Reveal";
 import { PageSEO } from "../components/PageSEO";
+import { useLanguage } from "../i18n-context";
 
 function Projects() {
+  const { t } = useLanguage();
   return (
     <main className="min-h-screen bg-white sm:m-2 sm:rounded-t-4xl overflow-hidden">
       <PageSEO
-        title="Projetos | Leonardo Lyrio – Full Stack Developer in training"
-        ogTitle="Meus Projetos | Leonardo Lyrio"
-        description="Projetos e experimentos de Leonardo Lyrio: sites, código e interfaces construídas com atenção aos detalhes."
+        title={t.seo.projectsTitle}
+        ogTitle={t.seo.projectsOgTitle}
+        description={t.seo.projectsDescription}
         path="/projects"
       />
 

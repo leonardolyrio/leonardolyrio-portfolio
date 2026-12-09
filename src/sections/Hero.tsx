@@ -4,8 +4,10 @@ import GradientASCII from "../components/GradientASCII";
 import CopyEmailButton from "../components/CopyEmailButton";
 import { ArrowRight } from "lucide-react";
 import { ASCII_BG_PROPS } from "../data/profile";
+import { useLanguage } from "../i18n-context";
 
 function Hero() {
+  const { t } = useLanguage();
 
   return (
     <section className="relative isolate overflow-hidden min-h-dvh flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10 lg:gap-16 sm:m-2 sm:rounded-t-4xl px-6 md:px-10 lg:px-16 box-border pt-28 lg:pt-0">
@@ -15,17 +17,16 @@ function Hero() {
 
       <div className="flex flex-col gap-5 text-left flex-1 max-w-3xl w-full">
         <span className="text-lg font-medium text-zinc-900 animate-hero-1">
-          Olá 👋, Eu sou Leonardo
+          {t.hero.greeting}
         </span>
 
         <div className="flex flex-col gap-3">
           <h1 className="text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.05] tracking-tight text-zinc-900 animate-hero-2">
-            <span className="md:whitespace-nowrap">Full stack developer</span>{" "}
-            <br className="hidden md:block" /> in training
+            <span className="md:whitespace-nowrap">{t.hero.titleTop}</span>{" "}
+            <br className="hidden md:block" /> {t.hero.titleBottom}
           </h1>
           <p className="max-w-full text-[clamp(1.125rem,2vw,1.25rem)] leading-relaxed text-zinc-700 animate-hero-3">
-            Construo interfaces com atenção aos detalhes, animações e
-            transições, enquanto aprofundo JavaScript, React e Node.js.
+            {t.hero.description}
           </p>
         </div>
 
@@ -35,7 +36,7 @@ function Hero() {
             to="/projects"
             className="group flex items-center gap-1 px-4 py-3 bg-white border border-zinc-200 rounded-xl shadow-sm text-[14px] sm:text-[15px] text-zinc-800 font-medium"
           >
-            Veja meu trabalho
+            {t.hero.work}
             <ArrowRight className="scale-70 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
         </div>
@@ -43,7 +44,7 @@ function Hero() {
 
       <img
         src={profilePhoto}
-        alt="Gatinho tigrado na grama, imagem de perfil de Leonardo Lyrio"
+        alt={t.hero.photoAlt}
         width={736}
         height={736}
         fetchPriority="high"

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { GitHub } from "./icons/GitHub";
 import { useLanguage } from "../i18n-context";
@@ -9,6 +10,7 @@ export interface ProjectItem {
   description: string;
   role: string;
   photo: string;
+  hoverPhoto?: string;
   domain: string;
   category: string;
   year: string;
@@ -23,8 +25,14 @@ interface ProjectCardProps {
 
 function ProjectCard({ project }: ProjectCardProps) {
   const { t } = useLanguage();
+  const [isHovered, setIsHovered] = useState(false);
   return (
-    <article className="group relative flex flex-col h-full rounded-2xl border border-zinc-200/80 bg-white p-4 md:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsHovered(true)}
+      onBlur={() => setIsHovered(false)}
+      className="group relative flex flex-col h-full rounded-2xl border border-zinc-200/80 bg-white p-4 md:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       {/* Preview com Moldura de Navegador Minimalista */}
       <div className="rounded-xl overflow-hidden border border-zinc-200/80 bg-zinc-50">
         <div className="h-7 px-3 flex items-center justify-between gap-3 border-b border-zinc-200/80 bg-zinc-50">
@@ -40,7 +48,7 @@ function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="overflow-hidden bg-zinc-100">
           <img
-            src={project.photo}
+            src={isHovered && project.hoverPhoto ? project.hoverPhoto : project.photo}
             alt={t.projects.previewAlt(project.name)}
             width={1415}
             height={743}

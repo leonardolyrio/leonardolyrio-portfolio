@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { m } from "framer-motion";
 import { useLanguage, type Language } from "../i18n-context";
 
 const OPTIONS: { value: Language; short: string }[] = [
@@ -11,6 +12,7 @@ function LanguageToggle() {
   const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isSelecting, setIsSelecting] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -80,18 +82,36 @@ function LanguageToggle() {
                 type="button"
                 role="menuitemradio"
                 aria-checked={active}
+                disabled={isSelecting}
                 onClick={() => {
+                  if (option.value === language) {
+                    setIsOpen(false);
+                    return;
+                  }
+                  setIsSelecting(true);
                   setLanguage(option.value);
-                  setIsOpen(false);
+                  window.setTimeout(() => {
+                    setIsOpen(false);
+                    setIsSelecting(false);
+                  }, 1000);
                 }}
-                className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                className={`relative flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                   active
-                    ? "bg-zinc-950 font-semibold text-white"
+                    ? "font-semibold text-white"
                     : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                 }`}
               >
-                <span>{option.value === "pt" ? t.language.pt : t.language.en}</span>
-                <span className="text-xs">{option.short}</span>
+                {active && (
+                  <m.span
+                    layoutId="language-pill"
+                    className="absolute inset-0 rounded-lg bg-zinc-950"
+                    transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                  />
+                )}
+                <span className="relative z-10">
+                  {option.value === "pt" ? t.language.pt : t.language.en}
+                </span>
+                <span className="relative z-10 text-xs">{option.short}</span>
               </button>
             );
           })}

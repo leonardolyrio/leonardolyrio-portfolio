@@ -57,7 +57,7 @@ function LanguageToggle() {
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-label={t.language.label}
-        className="flex h-9 items-center gap-1 rounded-full border border-zinc-200/80 bg-white/90 px-3 text-xs font-semibold text-zinc-800 shadow-sm backdrop-blur-sm transition-colors hover:text-zinc-950"
+        className="flex h-9 cursor-pointer items-center gap-1 rounded-full border border-zinc-200/80 bg-white/90 px-3 text-xs font-semibold text-zinc-800 shadow-sm backdrop-blur-sm transition-colors hover:text-zinc-950"
       >
         {language.toUpperCase()}
         <ChevronDown
@@ -84,7 +84,7 @@ function LanguageToggle() {
                   setLanguage(option.value);
                   setIsOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                   active
                     ? "bg-zinc-950 font-semibold text-white"
                     : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"

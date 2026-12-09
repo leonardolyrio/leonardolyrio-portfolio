@@ -1,57 +1,58 @@
-# Leonardo Lyrio | Full Stack Developer in training — Portfolio
+# Leonardo Lyrio — Portfolio
 
-![Preview do Projeto](./public/preview.webp)
+![Preview do portfólio](./public/preview.webp)
 
-## [Visite o Site](https://leonardolyrio.vercel.app)
+Meu portfólio pessoal para apresentar projetos, experimentos e minha evolução como **desenvolvedor full stack em formação**.
 
-Meu portfólio para apresentar projetos, experimentos e minha evolução como desenvolvedor full stack em formação. O foco aqui foi criar uma interface responsiva, com atenção aos detalhes e carregamento rápido.
+**Site:** [leonardolyrio.vercel.app](https://leonardolyrio.vercel.app)
 
----
+## Sobre
 
-## Tech Stack
+Tenho base sólida em HTML, CSS e Tailwind e presto muita atenção aos detalhes de uma interface: animações, transições e o que ainda pode melhorar. Atualmente estou aprofundando JavaScript assíncrono e React hooks e dando os primeiros passos no backend com Node.js.
 
-- **Frontend**: React + Vite
-- **Estilização**: Tailwind CSS
-- **Animações**: Framer Motion
-- **Smooth Scroll**: Lenis
-- **Linguagem**: TypeScript
+Este portfólio reúne projetos em geral — sites, experimentos com código e outras ideias que estou construindo enquanto aprendo.
 
----
+## Projetos em destaque
 
-## Implementações Técnicas
+- **Casa do Corte** — site moderno e funcional para barbearia, com interface focada em conversão, fluxo de agendamento simplificado e design responsivo.
+- **ASCII Art** — animações procedurais em ASCII para Reels, incluindo Gargantua, globo de neve e trenó do Papai Noel, exportadas em vídeo vertical.
 
-Algumas práticas utilizadas para melhorar a entrega do projeto:
+## Stack
 
-- **Carregamento**: Uso de `React.lazy` e `Suspense` para carregar as páginas apenas quando necessário.
-- **SEO**: Configuração de meta-tags e Open Graph para facilitar a indexação e o compartilhamento.
-- **UX**: Scroll suave com Lenis e animações de entrada com Framer Motion.
-- **Tipagem**: TypeScript para manter a consistência dos dados.
+- React + Vite
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- React Router
+- Lenis
 
----
+## Implementações
 
-## Como rodar o projeto localmente
+- Páginas carregadas sob demanda com `React.lazy` e `Suspense`
+- SEO com meta tags, Open Graph, Twitter Cards e dados estruturados
+- Imagem de compartilhamento própria
+- Animações de entrada e transições com Framer Motion
+- Scroll suave com Lenis
+- Layout responsivo
+- Tipagem dos dados com TypeScript
 
-### Pré-requisitos
-- Node.js instalado
-- npm
+## Como rodar localmente
 
-### Passos
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/leonardolyrio/leonardolyrio-portfolio.git
-   ```
-2. Entre na pasta:
-   ```bash
-   cd leonardolyrio-portfolio
-   ```
-3. Instale as dependências:
-   ```bash
-   npm install
-   ```
-4. Inicie o servidor:
-   ```bash
-   npm run dev
-   ```
+Pré-requisitos: Node.js e npm.
+
+```bash
+git clone https://github.com/leonardolyrio/leonardolyrio-portfolio.git
+cd leonardolyrio-portfolio
+npm install
+npm run dev
+```
+
+## Links
+
+- [Portfólio](https://leonardolyrio.vercel.app)
+- [GitHub](https://github.com/leonardolyrio)
+- [LinkedIn](https://linkedin.com/in/leonardolyrio)
+- [Instagram](https://www.instagram.com/leonardolyrio.builds)
 
 ---
 

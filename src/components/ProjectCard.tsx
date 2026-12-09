@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { GitHub } from "./icons/GitHub";
+import { useLanguage } from "../i18n-context";
 
 export interface ProjectItem {
   id: string;
@@ -21,6 +22,7 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project }: ProjectCardProps) {
+  const { t } = useLanguage();
   return (
     <article className="group relative flex flex-col h-full rounded-2xl border border-zinc-200/80 bg-white p-4 md:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       {/* Preview com Moldura de Navegador Minimalista */}
@@ -39,7 +41,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         <div className="overflow-hidden bg-zinc-100">
           <img
             src={project.photo}
-            alt={`Preview do projeto ${project.name}`}
+            alt={t.projects.previewAlt(project.name)}
             width={1415}
             height={743}
             loading="lazy"
@@ -69,7 +71,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         {/* Stack de Tecnologias */}
         <ul
           className="flex flex-wrap gap-1.5 mt-4"
-          aria-label={`Tecnologias usadas em ${project.name}`}
+          aria-label={t.projects.stackLabel(project.name)}
         >
           {project.stack.map((tech) => (
             <li
@@ -94,8 +96,8 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Ver código-fonte de ${project.name} no GitHub`}
-              title="Ver repositório no GitHub"
+              aria-label={t.projects.githubLabel(project.name)}
+              title={t.projects.githubTitle}
               className="relative z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50 hover:border-zinc-300 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <GitHub className="w-4 h-4" />
@@ -105,10 +107,10 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Ver projeto ${project.name} ao vivo`}
+              aria-label={t.projects.liveLabel(project.name)}
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 after:content-[''] after:absolute after:inset-0 after:rounded-2xl after:z-0"
             >
-              <span>Ver projeto</span>
+              <span>{t.projects.viewProject}</span>
               <ArrowUpRight
                 className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"

@@ -1,38 +1,86 @@
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { useLanguage, type Language } from "../i18n-context";
 
-const OPTIONS: { value: Language; label: string }[] = [
-  { value: "pt", label: "PT" },
-  { value: "en", label: "EN" },
+const OPTIONS: { value: Language; short: string }[] = [
+  { value: "pt", short: "PT" },
+  { value: "en", short: "EN" },
 ];
 
 function LanguageToggle() {
   const { language, setLanguage, t } = useLanguage();
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isOpen]);
 
   return (
     <div
-      className="fixed top-5 right-4 sm:right-6 z-20 flex items-center gap-1 rounded-full border border-zinc-200/80 bg-white/90 p-1 shadow-sm backdrop-blur-sm"
-      role="group"
-      aria-label={t.language.label}
+      ref={containerRef}
+      className="fixed top-[24px] right-4 z-20 max-[380px]:top-[96px] sm:right-6"
     >
-      {OPTIONS.map((option) => {
-        const active = language === option.value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            onClick={() => setLanguage(option.value)}
-            aria-pressed={active}
-            aria-label={option.value === "pt" ? t.language.pt : t.language.en}
-            className={`min-w-9 rounded-full px-2 py-1 text-xs font-semibold transition-colors duration-200 ${
-              active
-                ? "bg-zinc-950 text-white"
-                : "text-zinc-500 hover:text-zinc-900"
-            }`}
-          >
-            {option.label}
-          </button>
-        );
-      })}
+      <button
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-label={t.language.label}
+        className="flex h-9 items-center gap-1 rounded-full border border-zinc-200/80 bg-white/90 px-3 text-xs font-semibold text-zinc-800 shadow-sm backdrop-blur-sm transition-colors hover:text-zinc-950"
+      >
+        {language.toUpperCase()}
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          role="menu"
+          aria-label={t.language.label}
+          className="absolute top-11 right-0 w-32 overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-1 shadow-lg"
+        >
+          {OPTIONS.map((option) => {
+            const active = language === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="menuitemradio"
+                aria-checked={active}
+                onClick={() => {
+                  setLanguage(option.value);
+                  setIsOpen(false);
+                }}
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                  active
+                    ? "bg-zinc-950 font-semibold text-white"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
+                }`}
+              >
+                <span>{option.value === "pt" ? t.language.pt : t.language.en}</span>
+                <span className="text-xs">{option.short}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

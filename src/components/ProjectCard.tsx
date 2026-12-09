@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { GitHub } from "./icons/GitHub";
 import { useLanguage } from "../i18n-context";
@@ -26,12 +26,37 @@ interface ProjectCardProps {
 function ProjectCard({ project }: ProjectCardProps) {
   const { t } = useLanguage();
   const [isHovered, setIsHovered] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useEffect(() => {
+    if (!project.hoverPhoto || prefersReducedMotion || !cardRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          const image = new Image();
+          image.src = project.hoverPhoto as string;
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(cardRef.current);
+    return () => observer.disconnect();
+  }, [project.hoverPhoto, prefersReducedMotion]);
   return (
     <article
+      ref={cardRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsHovered(true)}
-      onBlur={() => setIsHovered(false)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsHovered(false);
+        }
+      }}
       className="group relative flex flex-col h-full rounded-2xl border border-zinc-200/80 bg-white p-4 md:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       {/* Preview com Moldura de Navegador Minimalista */}
       <div className="rounded-xl overflow-hidden border border-zinc-200/80 bg-zinc-50">
@@ -48,7 +73,11 @@ function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="overflow-hidden bg-zinc-100">
           <img
-            src={isHovered && project.hoverPhoto ? project.hoverPhoto : project.photo}
+            src={
+              isHovered && project.hoverPhoto && !prefersReducedMotion
+                ? project.hoverPhoto
+                : project.photo
+            }
             alt={t.projects.previewAlt(project.name)}
             width={1415}
             height={743}

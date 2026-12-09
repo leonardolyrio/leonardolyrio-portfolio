@@ -185,6 +185,11 @@ function Navbar() {
 
   const handleDrag = () => {
     if (rects.length === 0) return;
+    const first = rects[0];
+    const last = rects[rects.length - 1];
+    const minX = first.left;
+    const maxX = last.left + last.width - pillWidth.get();
+    pillX.set(Math.min(Math.max(pillX.get(), minX), maxX));
     const pillCenterX = pillX.get() + pillWidth.get() / 2;
     const hoveredIndex = findClosestTabIndex(rects, pillCenterX);
 
@@ -231,7 +236,7 @@ function Navbar() {
     <nav
       ref={navRef}
       aria-label={t.nav.label}
-      className="fixed top-5 inset-x-0 mx-auto w-fit z-10 flex justify-center gap-1.5 p-1.5 bg-white rounded-full shadow-sm text-[14px] select-none animate-nav-enter"
+      className="fixed top-5 inset-x-0 mx-auto w-fit z-10 flex justify-center gap-1.5 overflow-hidden p-1.5 bg-white rounded-full shadow-sm text-[14px] select-none animate-nav-enter"
     >
       {hasMeasured && (
         <m.div
@@ -240,7 +245,7 @@ function Navbar() {
           drag="x"
           dragControls={dragControls}
           dragConstraints={dragConstraints}
-          dragElastic={0.08}
+          dragElastic={0}
           dragMomentum={false}
           onDragStart={handleDragStart}
           onDrag={handleDrag}

@@ -8,7 +8,7 @@ import { useLanguage } from "../i18n-context";
 
 const PROJECTS: Omit<ProjectItem, "subtitle" | "description" | "role" | "category">[] = [
   {
-    id: "1",
+    id: "casa-do-corte",
     name: "Casa do Corte",
     photo: project1Photo,
     domain: "barbearia-casa-do-corte.vercel.app",
@@ -18,7 +18,7 @@ const PROJECTS: Omit<ProjectItem, "subtitle" | "description" | "role" | "categor
     liveUrl: "https://barbearia-casa-do-corte.vercel.app/",
   },
   {
-    id: "2",
+    id: "ascii-art",
     name: "ASCII Art",
     photo: asciiArtPhoto,
     hoverPhoto: asciiArtHover,
@@ -40,9 +40,9 @@ function ProjectsGrid({
   headingAs?: "h1" | "h2";
 }) {
   const { t } = useLanguage();
-  const localizedProjects: ProjectItem[] = PROJECTS.map((project, index) => ({
+  const localizedProjects: ProjectItem[] = PROJECTS.map((project) => ({
     ...project,
-    ...t.projects.items[index],
+    ...t.projects.items[project.id as keyof typeof t.projects.items],
   }));
   const displayedProjects = limit
     ? localizedProjects.slice(0, limit)

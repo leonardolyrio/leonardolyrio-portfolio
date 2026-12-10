@@ -236,7 +236,7 @@ function Navbar() {
     <nav
       ref={navRef}
       aria-label={t.nav.label}
-      className="fixed top-5 inset-x-0 mx-auto w-fit z-10 flex justify-center gap-1.5 overflow-hidden p-1.5 bg-white rounded-full shadow-sm text-[14px] select-none animate-nav-enter"
+      className="fixed top-5 inset-x-0 mx-auto w-fit z-10 flex justify-center gap-1.5 overflow-hidden p-1.5 bg-white rounded-full shadow-sm text-[14px] select-none animate-hero-1"
     >
       {hasMeasured && (
         <m.div

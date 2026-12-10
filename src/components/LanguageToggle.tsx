@@ -47,7 +47,7 @@ function LanguageToggle() {
   return (
     <div
       ref={containerRef}
-      className={`fixed top-[24px] right-4 z-20 transition-all duration-300 max-[380px]:top-[96px] sm:right-6 ${
+      className={`fixed top-[24px] right-4 z-20 animate-hero-1 transition-all duration-300 max-[380px]:top-[96px] sm:right-6 ${
         isScrolled
           ? "max-sm:pointer-events-none max-sm:-translate-y-2 max-sm:opacity-0"
           : ""

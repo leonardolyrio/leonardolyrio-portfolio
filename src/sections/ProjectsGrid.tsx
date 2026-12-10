@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import ProjectCard, { type ProjectItem } from "../components/ProjectCard";
 import { useLanguage } from "../i18n-context";
 
-const PROJECTS: Omit<ProjectItem, "subtitle" | "description" | "role" | "category">[] = [
+const PROJECTS: Omit<ProjectItem, "subtitle" | "description" | "category">[] = [
   {
     id: "casa-do-corte",
     name: "Casa do Corte",

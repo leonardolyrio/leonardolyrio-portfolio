@@ -43,17 +43,6 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-@keyframes navEnter {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes heroFadeUp {
   from {
     opacity: 0;
@@ -74,10 +63,6 @@ html.lenis, html.lenis body {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-}
-
-.animate-nav-enter {
-  animation: navEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .animate-hero-1 {
@@ -101,7 +86,6 @@ html.lenis, html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-nav-enter,
   .animate-hero-1,
   .animate-hero-2,
   .animate-hero-3,

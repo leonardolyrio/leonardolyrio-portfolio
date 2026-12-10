@@ -100,7 +100,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         <p className="text-sm leading-relaxed text-zinc-600 mt-2 line-clamp-3">
           {project.description}
         </p>
-        
+
         {/* Stack de Tecnologias */}
         <ul
           className="flex flex-wrap gap-1.5 mt-4"

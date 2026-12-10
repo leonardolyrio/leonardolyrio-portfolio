@@ -8,7 +8,6 @@ export interface ProjectItem {
   name: string;
   subtitle: string;
   description: string;
-  role: string;
   photo: string;
   hoverPhoto?: string;
   domain: string;
@@ -101,9 +100,6 @@ function ProjectCard({ project }: ProjectCardProps) {
         <p className="text-sm leading-relaxed text-zinc-600 mt-2 line-clamp-3">
           {project.description}
         </p>
-        <p className="text-xs leading-relaxed text-zinc-500 mt-2">
-          {project.role}
-        </p>
 
         {/* Stack de Tecnologias */}
         <ul
@@ -145,7 +141,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.projects.liveLabel(project.name)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 after:content-[''] after:absolute after:inset-0 after:rounded-2xl after:z-0"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <span>{t.projects.viewProject}</span>
               <ArrowUpRight
